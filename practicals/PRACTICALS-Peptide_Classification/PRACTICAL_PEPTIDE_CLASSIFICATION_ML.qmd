@@ -77,7 +77,7 @@ The dataset originates from a peptide microarray experiment containing peptides 
 
 :::{.callout-important}
 ### Task
-Look at the distribution of binding and non-binding peptides. How many binders are there? How many non-binders?
+**Look at the distribution of binding and non-binding peptides. How many binders are there? How many non-binders?**
 
 ::: {.callout-warning collapse="true"}
 ### Code Hint
@@ -160,14 +160,14 @@ predict
 
 :::{.callout-important}
 ### Task
-What are the accuracy, precision, recall, and F1 scores of your MLP? How do these metrics reflect the model's performance?
+**What are the accuracy, precision, recall, and F1 scores of your MLP? How do these metrics reflect the model's performance?**
 :::
 
 - Rerun the above section using different encodings.
 
 :::{.callout-important}
 ### Task
-How do the different encodings affect the model's performance? Which encoding yields the best results?
+**How do the different encodings affect the model's performance? Which encoding yields the best results?**
 :::
 
 ---
@@ -178,7 +178,7 @@ How do the different encodings affect the model's performance? Which encoding yi
 
 :::{.callout-important}
 ### Task
-Reflect on what the different proportions mean and what would be indicative of an ideal classification model.
+**Reflect on what the different proportions mean and what would be indicative of an ideal classification model.**
 :::
 
 ---
@@ -189,5 +189,5 @@ Reflect on what the different proportions mean and what would be indicative of a
 
 :::{.callout-important}
 ### Task
-Rationalize how Carboxyl and NH3 features determine whether or not the peptide is suitable for survivin binding.
+**Rationalize how Carboxyl and NH3 features determine whether or not the peptide is suitable for survivin binding.**
 :::
