@@ -10,7 +10,7 @@ format:
       dark: darkly
     toc: true
     toc-depth: 3
-    number-sections: true
+    number-sections: false
     code-fold: false
 ---
 
@@ -28,11 +28,13 @@ Use the annotated notebook aa_scan2_clean_annotated.ipynb for the exercise, it w
 ## Create a working directory
 ```bash
 # Create a new folder for this practical
-mkdir -p ~/BIO512/Peptide_Classification
+
+# Remember to activate the conda environment
+conda activate BIO512_v1
 
 # Fetch the required files from Vera
 # do note that <__> is a placeholder for your vera username
-scp -r <your_vera_username>@vera2.chalmers.se:/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/Peptide_Classification/* ~/BIO512/Peptide_Classification/
+scp -r <your_vera_username>@vera2.chalmers.se:/cephyr/NOBACKUP/groups/n2bin_gu/BIO512_2026/Peptide_Classification/* .
 ```
 
 - Notebook: aa_scan2_clean_annotated.ipynb
@@ -42,16 +44,7 @@ scp -r <your_vera_username>@vera2.chalmers.se:/cephyr/NOBACKUP/groups/n2bin_gu/B
 1. Open the notebook in VS Code or Jupyter from your working directory
 2. Ensure packages are available: pandas, numpy, seaborn, scikit-learn, matplotlib.
 
-:::
-
-::: {.callout-note}
-## Learning Objectives
-By the end you should be able to:
-
-- Explain how compositional features can represent molecular information.
-- Implement a simple neural network for binary classification in Python.
-- Interpret model performance using standard metrics.
-- Discuss the implications of composition-based models for molecular biology and drug discovery
+  - If not, add them to your conda env using `conda --install`
 
 :::
 
@@ -59,11 +52,11 @@ By the end you should be able to:
 
 # Task Overview 
 
-Follow these steps in the notebook. Add short notes under each result.
+Follow these steps in the notebook. Feel free to add short notes for your own reflection. There are a few tasks that will aid in answering the quiz
 
 ---
 
-## 1. Data inspection and preparation
+## Data inspection and preparation
 
 - Import core libraries. If an import fails, install and re-run.
 
@@ -83,13 +76,25 @@ The dataset originates from a peptide microarray experiment containing peptides 
 - Load the microarray dataset (Clean_results_2_2019.xlsx)
 
 :::{.callout-important}
-### Q1
+### Task
 Look at the distribution of binding and non-binding peptides. How many binders are there? How many non-binders?
+
+::: {.callout-warning collapse="true"}
+### Code Hint
+
+```python
+binding_counts = (pf['Survivin, 1 µg/ml'] > 0).value_counts()
+print("Distribution of peptides:")
+print(f"Binding (Fluorescence > 0): {binding_counts[True]}")
+print(f"Non-binding (Fluorescence = 0): {binding_counts[False]}")
+```
+
+:::
 :::
 
 ---
 
-## 2. Feature encoding
+## Feature encoding
 
 - Represent peptides by counting atomic or functional group.
   - Make sure to check output data from all the matrix transformations so that they make sense.
@@ -97,7 +102,7 @@ Look at the distribution of binding and non-binding peptides. How many binders a
 
 ---
 
-## 3. Model training
+## Model training
 The main engine block of the notebook has multiple configurations of various classifiers prepared. These classifiers all come as part of the [scikit-learn](https://scikit-learn.org/stable/supervised_learning.html) library. To use a different classifier, simply uncomment the relevant line and comment out the rest.
 
 - Begin by building a multilayer perceptron (MLP) classifier using the MLPClassifier from scikit-learn.
@@ -149,60 +154,40 @@ predict
 
 ---
 
-## 4. Model evaluation
+## Model evaluation
 
 - Compute accuracy, precision, recall, and F1 scores.
 
 :::{.callout-important}
-### Q2
+### Task
 What are the accuracy, precision, recall, and F1 scores of your MLP? How do these metrics reflect the model's performance?
 :::
 
 - Rerun the above section using different encodings.
 
 :::{.callout-important}
-### Q3
+### Task
 How do the different encodings affect the model's performance? Which encoding yields the best results?
 :::
 
 ---
 
-## 5. Visualizing results
+## Different error rates and ideal classifications
 
-- Inspect the trained weights on the neural network
+- Look at the confusion matrix and note how the true and predicted label align.
 
 :::{.callout-important}
-### Q4
-Discuss briefly (1-2 sentences) which peptide compositions are most likely to be classified as survivin binders, and explain how the prediction is determined from the input features, hidden layers, and connection weights of the neural network.
+### Task
+Reflect on what the different proportions mean and what would be indicative of an ideal classification model.
 :::
 
 ---
 
-## 6. Interpretation and discussion
+## Interpretation and discussion
 
 - Examine feature importance and identify which functional groups most influence binding prediction.
 
 :::{.callout-important}
-### Q5
-Discuss the implications of your findings. How do the identified features align with known biological principles of peptide binding? What could be the significance to survivin binding in a biological context?
+### Task
+Rationalize how Carboxyl and NH3 features determine whether or not the peptide is suitable for survivin binding.
 :::
-
-:::{.callout-note}
-## Discussion
-Answer the following questions with short reflections (2-3 sentences each):
-
-- Why might compositional information alone provide predictive power for peptide binding?
-
-- How do simple models sometimes outperform complex sequence-based neural networks?
-
-- What are the potential advantages and limitations of composition-based approaches in structural biology and drug design?
-:::
-
-# Things to append to your submission
-
-- Save your notebook as PRACTICAL_PEPTIDE_CLASSIFICATION_y/n.ipynb
-- Add answers to the questions in separate markdown cells
-- Add your code blocks from the jupyter notebook with completed code where the placeholders were 
-- Include some output cells with figures (if multiple runs are needed, keep only the last one)
-- Keep all discussion questions and answers at the end of the notebook in a single markdown cell with 
-

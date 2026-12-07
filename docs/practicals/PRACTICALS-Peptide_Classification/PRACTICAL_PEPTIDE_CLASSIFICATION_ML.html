@@ -339,7 +339,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../practicals/PRACTICALS-Peptide_Classification/_PRACTICAL_PEPTIDE_CLASSIFICATION_ML.qmd"> 
+    <a class="nav-link active" href="../../practicals/PRACTICALS-Peptide_Classification/PRACTICAL_PEPTIDE_CLASSIFICATION_ML.html" aria-current="page"> 
 <span class="menu-text">Machine Learning</span></a>
   </li>  
   <li class="nav-item dropdown ">
@@ -374,17 +374,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#task-overview" id="toc-task-overview" class="nav-link" data-scroll-target="#task-overview"><span class="header-section-number">2</span> Task Overview</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#task-overview" id="toc-task-overview" class="nav-link" data-scroll-target="#task-overview">Task Overview</a>
   <ul class="collapse">
-  <li><a href="#data-inspection-and-preparation" id="toc-data-inspection-and-preparation" class="nav-link" data-scroll-target="#data-inspection-and-preparation"><span class="header-section-number">2.1</span> 1. Data inspection and preparation</a></li>
-  <li><a href="#feature-encoding" id="toc-feature-encoding" class="nav-link" data-scroll-target="#feature-encoding"><span class="header-section-number">2.2</span> 2. Feature encoding</a></li>
-  <li><a href="#model-training" id="toc-model-training" class="nav-link" data-scroll-target="#model-training"><span class="header-section-number">2.3</span> 3. Model training</a></li>
-  <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation"><span class="header-section-number">2.4</span> 4. Model evaluation</a></li>
-  <li><a href="#visualizing-results" id="toc-visualizing-results" class="nav-link" data-scroll-target="#visualizing-results"><span class="header-section-number">2.5</span> 5. Visualizing results</a></li>
-  <li><a href="#interpretation-and-discussion" id="toc-interpretation-and-discussion" class="nav-link" data-scroll-target="#interpretation-and-discussion"><span class="header-section-number">2.6</span> 6. Interpretation and discussion</a></li>
+  <li><a href="#data-inspection-and-preparation" id="toc-data-inspection-and-preparation" class="nav-link" data-scroll-target="#data-inspection-and-preparation">Data inspection and preparation</a></li>
+  <li><a href="#feature-encoding" id="toc-feature-encoding" class="nav-link" data-scroll-target="#feature-encoding">Feature encoding</a></li>
+  <li><a href="#model-training" id="toc-model-training" class="nav-link" data-scroll-target="#model-training">Model training</a></li>
+  <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation">Model evaluation</a></li>
+  <li><a href="#different-error-rates-and-ideal-classifications" id="toc-different-error-rates-and-ideal-classifications" class="nav-link" data-scroll-target="#different-error-rates-and-ideal-classifications">Different error rates and ideal classifications</a></li>
+  <li><a href="#interpretation-and-discussion" id="toc-interpretation-and-discussion" class="nav-link" data-scroll-target="#interpretation-and-discussion">Interpretation and discussion</a></li>
   </ul></li>
-  <li><a href="#things-to-append-to-your-submission" id="toc-things-to-append-to-your-submission" class="nav-link" data-scroll-target="#things-to-append-to-your-submission"><span class="header-section-number">3</span> Things to append to your submission</a></li>
   </ul>
 </nav>
     </div>
@@ -424,8 +423,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="introduction" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
 <p>Protein–protein interactions (PPIs) are central to almost every biological process, yet their complexity often makes them difficult to describe and predict. Traditional models emphasize short-range atomic contacts or electrostatic complementarity, but these approaches can fail to capture the broader physicochemical principles that govern biomolecular recognition.</p>
 <p>In the paper “Deciphering peptide–protein interactions via composition-based prediction: a case study with survivin/BIRC5” (Anindya et al., 2024), a different approach was introduced. Instead of focusing on the detailed three-dimensional structures of proteins, the study analyzed their composition (the number and types of atoms or functional groups within peptides) and used this as a predictive descriptor of interaction with the human protein survivin (BIRC5)</p>
 <p>The goal of this practical is to build a classifier that predicts peptide binding signal from microarray data using encoded features derived from amino-acid properties. You will first perform a basic run-through of the provided notebook, then complete a set of ML-focused tasks.</p>
@@ -441,11 +440,13 @@ Create a working directory
 </div>
 <div class="callout-body-container callout-body">
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a new folder for this practical</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/BIO512/Peptide_Classification</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch the required files from Vera</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># do note that &lt;__&gt; is a placeholder for your vera username</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="op">&lt;</span>your_vera_username<span class="op">&gt;</span>@vera2.chalmers.se:/cephyr/NOBACKUP/groups/n2bin_gu/BIO512/practicals/Peptide_Classification/<span class="pp">*</span> ~/BIO512/Peptide_Classification/</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Remember to activate the conda environment</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate BIO512_v1</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch the required files from Vera</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># do note that &lt;__&gt; is a placeholder for your vera username</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="op">&lt;</span>your_vera_username<span class="op">&gt;</span>@vera2.chalmers.se:/cephyr/NOBACKUP/groups/n2bin_gu/BIO512_2026/Peptide_Classification/<span class="pp">*</span> .</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
 <li>Notebook: aa_scan2_clean_annotated.ipynb</li>
 <li>Property table: aa_properties.xlsx (1,2 and 3 for each encoding)</li>
@@ -455,35 +456,19 @@ Create a working directory
 <li>Open the notebook in VS Code or Jupyter from your working directory</li>
 <li>Ensure packages are available: pandas, numpy, seaborn, scikit-learn, matplotlib.</li>
 </ol>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Learning Objectives
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>By the end you should be able to:</p>
 <ul>
-<li>Explain how compositional features can represent molecular information.</li>
-<li>Implement a simple neural network for binary classification in Python.</li>
-<li>Interpret model performance using standard metrics.</li>
-<li>Discuss the implications of composition-based models for molecular biology and drug discovery</li>
+<li>If not, add them to your conda env using <code>conda --install</code></li>
 </ul>
 </div>
 </div>
 <hr>
 </section>
-<section id="task-overview" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Task Overview</h1>
-<p>Follow these steps in the notebook. Add short notes under each result.</p>
+<section id="task-overview" class="level1">
+<h1>Task Overview</h1>
+<p>Follow these steps in the notebook. Feel free to add short notes for your own reflection. There are a few tasks that will aid in answering the quiz</p>
 <hr>
-<section id="data-inspection-and-preparation" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="data-inspection-and-preparation"><span class="header-section-number">2.1</span> 1. Data inspection and preparation</h2>
+<section id="data-inspection-and-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-inspection-and-preparation">Data inspection and preparation</h2>
 <ul>
 <li>Import core libraries. If an import fails, install and re-run.</li>
 </ul>
@@ -516,17 +501,36 @@ Note
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Q1
+Task
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Look at the distribution of binding and non-binding peptides. How many binders are there? How many non-binders?</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Code Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>binding_counts <span class="op">=</span> (pf[<span class="st">'Survivin, 1 µg/ml'</span>] <span class="op">&gt;</span> <span class="dv">0</span>).value_counts()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Distribution of peptides:"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Binding (Fluorescence &gt; 0): </span><span class="sc">{</span>binding_counts[<span class="va">True</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Non-binding (Fluorescence = 0): </span><span class="sc">{</span>binding_counts[<span class="va">False</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
 </div>
 </div>
 <hr>
 </section>
-<section id="feature-encoding" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="feature-encoding"><span class="header-section-number">2.2</span> 2. Feature encoding</h2>
+<section id="feature-encoding" class="level2">
+<h2 class="anchored" data-anchor-id="feature-encoding">Feature encoding</h2>
 <ul>
 <li>Represent peptides by counting atomic or functional group.
 <ul>
@@ -536,58 +540,58 @@ Q1
 </ul>
 <hr>
 </section>
-<section id="model-training" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="model-training"><span class="header-section-number">2.3</span> 3. Model training</h2>
+<section id="model-training" class="level2">
+<h2 class="anchored" data-anchor-id="model-training">Model training</h2>
 <p>The main engine block of the notebook has multiple configurations of various classifiers prepared. These classifiers all come as part of the <a href="https://scikit-learn.org/stable/supervised_learning.html">scikit-learn</a> library. To use a different classifier, simply uncomment the relevant line and comment out the rest.</p>
 <ul>
 <li>Begin by building a multilayer perceptron (MLP) classifier using the MLPClassifier from scikit-learn.</li>
 <li>Split the data into training and test sets for model evaluation. If you’re interested there are also more advanced methods such as <a href="https://scikit-learn.org/stable/modules/cross_validation.html">cross-validation</a></li>
 </ul>
-<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier, AdaBoostClassifier</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsClassifier</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.tree <span class="im">import</span> DecisionTreeClassifier</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neural_network <span class="im">import</span> MLPClassifier</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.gaussian_process <span class="im">import</span> GaussianProcessClassifier</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.gaussian_process.kernels <span class="im">import</span> RBF</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets, svm, metrics</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler, MinMaxScaler</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = svm.SVC(gamma=0.001)</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = RandomForestClassifier(max_depth=None, n_estimators=100, max_features='auto')</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = MLPClassifier(solver='lbfgs',random_state=1, max_iter=10000)</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>clf <span class="op">=</span> MLPClassifier(hidden_layer_sizes<span class="op">=</span>(<span class="dv">2</span>,), random_state<span class="op">=</span><span class="dv">1</span>, max_iter<span class="op">=</span><span class="dv">10000</span>)</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = GaussianProcessClassifier(1.0 * RBF(1.0))</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = DecisionTreeClassifier(max_depth=5)</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = KNeighborsClassifier(5)</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = AdaBoostClassifier()</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>feature_names<span class="op">=</span>[<span class="st">u'CA-Gly'</span>, <span class="st">u'Pro-MC'</span>, <span class="st">u'CB'</span>, <span class="st">u'CB-Pro'</span>,</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">u'Carboxyl'</span>, <span class="st">u'Amide'</span>,</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">u'His'</span>, <span class="st">u'Trp'</span>, <span class="st">u'Phe-Tyr'</span>, <span class="st">u'OH-Tyr'</span>, <span class="st">u'CG'</span>, <span class="st">u'CD'</span>, <span class="st">u'CE'</span>,</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">u'OH'</span>, <span class="st">u'SH'</span>, <span class="st">u'S'</span>, <span class="st">u'NH3'</span>, <span class="st">u'Arg'</span>,<span class="st">u'MC'</span>]</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array(mergepf[feature_names])</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Other array setups #</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>Y<span class="op">=</span>np.array(mergepf[<span class="st">u'Fluorescence'</span>]<span class="op">&gt;</span><span class="dv">0</span>)</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Other array setups #</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>sc<span class="op">=</span>StandardScaler()</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    X, Y, test_size<span class="op">=</span><span class="fl">0.5</span>, shuffle<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>X_train <span class="op">=</span> sc.fit_transform(X_train)</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>X_test <span class="op">=</span> sc.transform(X_test)</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>clf.fit(X_train, y_train)</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>predict<span class="op">=</span>clf.predict(X_test)</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>predict</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier, AdaBoostClassifier</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsClassifier</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.tree <span class="im">import</span> DecisionTreeClassifier</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neural_network <span class="im">import</span> MLPClassifier</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.gaussian_process <span class="im">import</span> GaussianProcessClassifier</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.gaussian_process.kernels <span class="im">import</span> RBF</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets, svm, metrics</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler, MinMaxScaler</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = svm.SVC(gamma=0.001)</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = RandomForestClassifier(max_depth=None, n_estimators=100, max_features='auto')</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = MLPClassifier(solver='lbfgs',random_state=1, max_iter=10000)</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>clf <span class="op">=</span> MLPClassifier(hidden_layer_sizes<span class="op">=</span>(<span class="dv">2</span>,), random_state<span class="op">=</span><span class="dv">1</span>, max_iter<span class="op">=</span><span class="dv">10000</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = GaussianProcessClassifier(1.0 * RBF(1.0))</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = DecisionTreeClassifier(max_depth=5)</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = KNeighborsClassifier(5)</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">#clf = AdaBoostClassifier()</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>feature_names<span class="op">=</span>[<span class="st">u'CA-Gly'</span>, <span class="st">u'Pro-MC'</span>, <span class="st">u'CB'</span>, <span class="st">u'CB-Pro'</span>,</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">u'Carboxyl'</span>, <span class="st">u'Amide'</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">u'His'</span>, <span class="st">u'Trp'</span>, <span class="st">u'Phe-Tyr'</span>, <span class="st">u'OH-Tyr'</span>, <span class="st">u'CG'</span>, <span class="st">u'CD'</span>, <span class="st">u'CE'</span>,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">u'OH'</span>, <span class="st">u'SH'</span>, <span class="st">u'S'</span>, <span class="st">u'NH3'</span>, <span class="st">u'Arg'</span>,<span class="st">u'MC'</span>]</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array(mergepf[feature_names])</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Other array setups #</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>Y<span class="op">=</span>np.array(mergepf[<span class="st">u'Fluorescence'</span>]<span class="op">&gt;</span><span class="dv">0</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Other array setups #</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>sc<span class="op">=</span>StandardScaler()</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    X, Y, test_size<span class="op">=</span><span class="fl">0.5</span>, shuffle<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>X_train <span class="op">=</span> sc.fit_transform(X_train)</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>X_test <span class="op">=</span> sc.transform(X_test)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>clf.fit(X_train, y_train)</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>predict<span class="op">=</span>clf.predict(X_test)</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>predict</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <hr>
 </section>
-<section id="model-evaluation" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="model-evaluation"><span class="header-section-number">2.4</span> 4. Model evaluation</h2>
+<section id="model-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="model-evaluation">Model evaluation</h2>
 <ul>
 <li>Compute accuracy, precision, recall, and F1 scores.</li>
 </ul>
@@ -597,7 +601,7 @@ Q1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Q2
+Task
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -613,7 +617,7 @@ Q2
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Q3
+Task
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -622,10 +626,10 @@ Q3
 </div>
 <hr>
 </section>
-<section id="visualizing-results" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="visualizing-results"><span class="header-section-number">2.5</span> 5. Visualizing results</h2>
+<section id="different-error-rates-and-ideal-classifications" class="level2">
+<h2 class="anchored" data-anchor-id="different-error-rates-and-ideal-classifications">Different error rates and ideal classifications</h2>
 <ul>
-<li>Inspect the trained weights on the neural network</li>
+<li>Look at the confusion matrix and note how the true and predicted label align.</li>
 </ul>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -633,17 +637,17 @@ Q3
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Q4
+Task
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Discuss briefly (1-2 sentences) which peptide compositions are most likely to be classified as survivin binders, and explain how the prediction is determined from the input features, hidden layers, and connection weights of the neural network.</p>
+<p>Reflect on what the different proportions mean and what would be indicative of an ideal classification model.</p>
 </div>
 </div>
 <hr>
 </section>
-<section id="interpretation-and-discussion" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="interpretation-and-discussion"><span class="header-section-number">2.6</span> 6. Interpretation and discussion</h2>
+<section id="interpretation-and-discussion" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation-and-discussion">Interpretation and discussion</h2>
 <ul>
 <li>Examine feature importance and identify which functional groups most influence binding prediction.</li>
 </ul>
@@ -653,44 +657,16 @@ Q4
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Q5
+Task
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Discuss the implications of your findings. How do the identified features align with known biological principles of peptide binding? What could be the significance to survivin binding in a biological context?</p>
+<p>Rationalize how Carboxyl and NH3 features determine whether or not the peptide is suitable for survivin binding.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Discussion
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Answer the following questions with short reflections (2-3 sentences each):</p>
-<ul>
-<li><p>Why might compositional information alone provide predictive power for peptide binding?</p></li>
-<li><p>How do simple models sometimes outperform complex sequence-based neural networks?</p></li>
-<li><p>What are the potential advantages and limitations of composition-based approaches in structural biology and drug design?</p></li>
-</ul>
-</div>
-</div>
-</section>
-</section>
-<section id="things-to-append-to-your-submission" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Things to append to your submission</h1>
-<ul>
-<li>Save your notebook as PRACTICAL_PEPTIDE_CLASSIFICATION_y/n.ipynb</li>
-<li>Add answers to the questions in separate markdown cells</li>
-<li>Add your code blocks from the jupyter notebook with completed code where the placeholders were</li>
-<li>Include some output cells with figures (if multiple runs are needed, keep only the last one)</li>
-<li>Keep all discussion questions and answers at the end of the notebook in a single markdown cell with</li>
-</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
