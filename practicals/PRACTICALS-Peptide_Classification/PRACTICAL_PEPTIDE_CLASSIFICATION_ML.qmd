@@ -34,7 +34,7 @@ conda activate BIO512_v1
 
 # Fetch the required files from Vera
 # do note that <__> is a placeholder for your vera username
-scp -r <your_vera_username>@vera2.chalmers.se:/cephyr/NOBACKUP/groups/n2bin_gu/BIO512_2026/Peptide_Classification/* .
+scp -r <your_vera_username>@vera2.c3se.chalmers.se:/cephyr/NOBACKUP/groups/n2bin_gu/BIO512_2026/Peptide_Classification/* .
 ```
 
 - Notebook: aa_scan2_clean_annotated.ipynb
