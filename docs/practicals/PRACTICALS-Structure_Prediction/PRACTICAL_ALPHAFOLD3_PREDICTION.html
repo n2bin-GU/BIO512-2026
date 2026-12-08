@@ -321,7 +321,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-structure--modeling">    
         <li>
-    <a class="dropdown-item" href="../../practicals/PRACTICALS-Structure_Prediction/_PRACTICAL_PROTEIN_STRUCTURE_ANALYSIS.qmd">
+    <a class="dropdown-item" href="../../practicals/PRACTICALS-Structure_Prediction/PRACTICAL_PROTEIN_STRUCTURE_ANALYSIS.html">
  <span class="dropdown-text">Protein Complex Structure Analysis</span></a>
   </li>  
         <li>
@@ -374,19 +374,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#alphafold3-prediction-setup" id="toc-alphafold3-prediction-setup" class="nav-link" data-scroll-target="#alphafold3-prediction-setup"><span class="header-section-number">2</span> AlphaFold3 Prediction Setup</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#alphafold3-prediction-setup" id="toc-alphafold3-prediction-setup" class="nav-link" data-scroll-target="#alphafold3-prediction-setup">AlphaFold3 Prediction Setup</a>
   <ul class="collapse">
-  <li><a href="#preparing-sequences" id="toc-preparing-sequences" class="nav-link" data-scroll-target="#preparing-sequences"><span class="header-section-number">2.1</span> Preparing sequences</a></li>
-  <li><a href="#wild-type-complex-prediction" id="toc-wild-type-complex-prediction" class="nav-link" data-scroll-target="#wild-type-complex-prediction"><span class="header-section-number">2.2</span> Wild-type complex prediction</a></li>
+  <li><a href="#preparing-sequences" id="toc-preparing-sequences" class="nav-link" data-scroll-target="#preparing-sequences">Preparing sequences</a></li>
+  <li><a href="#wild-type-complex-prediction" id="toc-wild-type-complex-prediction" class="nav-link" data-scroll-target="#wild-type-complex-prediction">Wild-type complex prediction</a></li>
   </ul></li>
-  <li><a href="#mutational-analysis" id="toc-mutational-analysis" class="nav-link" data-scroll-target="#mutational-analysis"><span class="header-section-number">3</span> Mutational Analysis</a>
+  <li><a href="#mutational-analysis" id="toc-mutational-analysis" class="nav-link" data-scroll-target="#mutational-analysis">Mutational Analysis</a>
   <ul class="collapse">
-  <li><a href="#mutation-to-alanine-conservative" id="toc-mutation-to-alanine-conservative" class="nav-link" data-scroll-target="#mutation-to-alanine-conservative"><span class="header-section-number">3.1</span> Mutation to Alanine (conservative)</a></li>
-  <li><a href="#mutation-to-arginine-charge-reversal" id="toc-mutation-to-arginine-charge-reversal" class="nav-link" data-scroll-target="#mutation-to-arginine-charge-reversal"><span class="header-section-number">3.2</span> Mutation to Arginine (charge reversal)</a></li>
-  <li><a href="#structural-comparison-with-crystal-structure" id="toc-structural-comparison-with-crystal-structure" class="nav-link" data-scroll-target="#structural-comparison-with-crystal-structure"><span class="header-section-number">3.3</span> Structural comparison with crystal structure</a></li>
+  <li><a href="#mutation-to-alanine-conservative" id="toc-mutation-to-alanine-conservative" class="nav-link" data-scroll-target="#mutation-to-alanine-conservative">Mutation to Alanine (conservative)</a></li>
+  <li><a href="#mutation-to-arginine-charge-reversal" id="toc-mutation-to-arginine-charge-reversal" class="nav-link" data-scroll-target="#mutation-to-arginine-charge-reversal">Mutation to Arginine (charge reversal)</a></li>
+  <li><a href="#structural-comparison-with-crystal-structure" id="toc-structural-comparison-with-crystal-structure" class="nav-link" data-scroll-target="#structural-comparison-with-crystal-structure">Structural comparison with crystal structure</a></li>
   </ul></li>
-  <li><a href="#what-to-submit" id="toc-what-to-submit" class="nav-link" data-scroll-target="#what-to-submit"><span class="header-section-number">4</span> What to submit</a></li>
   </ul>
 </nav>
     </div>
@@ -426,8 +425,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="introduction" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
 <p>In this practical we continue working on the Barnase-Barstar protein complex (PDBid: 1BRS) from <em>Bacillus amyloliquefaciens</em>. This time, we will use AlphaFold3 (AF3) to predict the structure of the complex from sequence alone, and assess how well AF3 can predict the effects of specific mutations on the complex structure.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -468,14 +467,14 @@ Learning Objectives
 </div>
 <hr>
 </section>
-<section id="alphafold3-prediction-setup" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> AlphaFold3 Prediction Setup</h1>
-<section id="preparing-sequences" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="preparing-sequences"><span class="header-section-number">2.1</span> Preparing sequences</h2>
+<section id="alphafold3-prediction-setup" class="level1">
+<h1>AlphaFold3 Prediction Setup</h1>
+<section id="preparing-sequences" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-sequences">Preparing sequences</h2>
 <p>You should have obtained the FASTA sequences from the previous practical. If not, go back and do so now.</p>
 </section>
-<section id="wild-type-complex-prediction" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="wild-type-complex-prediction"><span class="header-section-number">2.2</span> Wild-type complex prediction</h2>
+<section id="wild-type-complex-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="wild-type-complex-prediction">Wild-type complex prediction</h2>
 <p><strong>Access AlphaFold3 server</strong>:</p>
 <ul>
 <li>Navigate to https://alphafoldserver.com</li>
@@ -532,11 +531,11 @@ Tip
 <hr>
 </section>
 </section>
-<section id="mutational-analysis" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Mutational Analysis</h1>
+<section id="mutational-analysis" class="level1">
+<h1>Mutational Analysis</h1>
 <p>Based on the previous structural analysis, we identified that ASP39 and ASP35 of Barstar are critical for binding. We’ll test two different mutation scenarios:</p>
-<section id="mutation-to-alanine-conservative" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="mutation-to-alanine-conservative"><span class="header-section-number">3.1</span> Mutation to Alanine (conservative)</h2>
+<section id="mutation-to-alanine-conservative" class="level2">
+<h2 class="anchored" data-anchor-id="mutation-to-alanine-conservative">Mutation to Alanine (conservative)</h2>
 <p><strong>Prepare D39A-D35A mutant sequences</strong>:</p>
 <ul>
 <li>Take the Barstar sequence from the FASTA file</li>
@@ -552,8 +551,8 @@ Tip
 <li>Submit and download results when complete</li>
 </ul>
 </section>
-<section id="mutation-to-arginine-charge-reversal" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="mutation-to-arginine-charge-reversal"><span class="header-section-number">3.2</span> Mutation to Arginine (charge reversal)</h2>
+<section id="mutation-to-arginine-charge-reversal" class="level2">
+<h2 class="anchored" data-anchor-id="mutation-to-arginine-charge-reversal">Mutation to Arginine (charge reversal)</h2>
 <p><strong>Prepare D39R-D35R mutant sequences</strong>:</p>
 <ul>
 <li>Take the Barstar sequence from the FASTA file</li>
@@ -582,8 +581,8 @@ Q2 Compare the predicted complexes for WT vs.&nbsp;mutated sequences, how do the
 </div>
 </div>
 </section>
-<section id="structural-comparison-with-crystal-structure" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="structural-comparison-with-crystal-structure"><span class="header-section-number">3.3</span> Structural comparison with crystal structure</h2>
+<section id="structural-comparison-with-crystal-structure" class="level2">
+<h2 class="anchored" data-anchor-id="structural-comparison-with-crystal-structure">Structural comparison with crystal structure</h2>
 <p><strong>Prepare YASARA for comparison</strong>: Clean up the YASARA’s screen (File &gt; New &gt; Yes) and open the prepared crystal structure from step 9 (1BRS_complex.pdb). Also open the “…model_0.cif” structure predicted by AF3 for the WT sequences (drag and drop). You can find it within the folder “wtBarnase_wtBarstar” from step18</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -678,17 +677,9 @@ Q5 How do you interpret this finding? Why does the mutation to Arginine have tha
 </div>
 </div>
 <hr>
-</section>
-</section>
-<section id="what-to-submit" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> What to submit</h1>
-<p>Continue on the report from the previous practical and add the following sections:</p>
-<ul>
-<li>Answers to Q2, Q3, Q4, and Q5 (count continues from previous practical)</li>
-<li>Tables and images as needed to support your answers</li>
-</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

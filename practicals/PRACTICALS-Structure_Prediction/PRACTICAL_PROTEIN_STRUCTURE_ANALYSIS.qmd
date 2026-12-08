@@ -10,7 +10,7 @@ format:
       dark: darkly
     toc: true
     toc-depth: 3
-    number-sections: true
+    number-sections: false
     code-fold: false
 ---
 
@@ -23,27 +23,18 @@ The protein complex structure used is a classic model of protein–protein recog
 ::: {.callout-important}
 ## Setup Instructions
 ```bash
-# Create a new folder for this practical
+# Create folder for this practical in your students folder
 mkdir -p /cephyr/NOBACKUP/groups/n2bin-gu/students/<y/n>/BIO512/AF
 
 ```
 
 Open a new desktop session on Vera via OnDemand, then do the following:
 
-1. Open your symlinked folder to the BIO512 group directory (i.e. /cephyr/NOBACKUP/groups/n2bin-gu/) using the file manager
-2. Find the install_yasara executable (in ./BIO512/jalil) and execute it (you might need to wait a moment)
+1. Open your symlinked folder and navigate to the BIO512_2026/Protein_Structure/AlphaFold group directory (i.e. /cephyr/NOBACKUP/groups/n2bin-gu/) using the file manager
+2. Find the "yasara" executable (in yasara/) and execute it (you might need to wait a moment)
 3. Once YASARA is open, go Options > Working directory > navigate and find your ‘AF’ folder > OK to set your working directory
 
-We also recommend using jupyter lab for the notebook submission, since base64 encoding of images is a simple drag and drop operation in jupyter lab. To launch jupyter lab, please do the following (locally ofc):
-
-```bash
-# Launch the BIO512_v1 env 
-conda activate BIO512_v1
-
-# Launch jupyter lab
-jupyter lab 
-```
-
+We also recommend using a jupyter notebook or other type of document where you can write down notes and save pictures as you go, it will be very helpful for remembering what youre doing :)
 :::
 
 ::: {.callout-note}
@@ -173,8 +164,3 @@ Now you can see the hydrogen bond between two proteins shown in yellow dashed li
 - scp the FASTA file to the AF folder on Vera for the next practical
 
 ---
-
-# How to Submit Your Work
-
-- Submit answers to the questions in a jupyter notebook (question and answer in the same cell)
-- Include screenshots of relevant structures and analyses (you can use the snipping tool or any screenshot tool, then drag and drop the image into the jupyter notebook cell) 

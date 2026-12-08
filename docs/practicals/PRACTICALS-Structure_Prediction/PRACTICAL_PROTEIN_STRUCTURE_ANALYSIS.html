@@ -321,7 +321,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-structure--modeling">    
         <li>
-    <a class="dropdown-item" href="../../practicals/PRACTICALS-Structure_Prediction/_PRACTICAL_PROTEIN_STRUCTURE_ANALYSIS.qmd">
+    <a class="dropdown-item" href="../../practicals/PRACTICALS-Structure_Prediction/PRACTICAL_PROTEIN_STRUCTURE_ANALYSIS.html">
  <span class="dropdown-text">Protein Complex Structure Analysis</span></a>
   </li>  
         <li>
@@ -374,20 +374,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#structure-preparation-and-setup" id="toc-structure-preparation-and-setup" class="nav-link" data-scroll-target="#structure-preparation-and-setup"><span class="header-section-number">2</span> Structure Preparation and Setup</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#structure-preparation-and-setup" id="toc-structure-preparation-and-setup" class="nav-link" data-scroll-target="#structure-preparation-and-setup">Structure Preparation and Setup</a>
   <ul class="collapse">
-  <li><a href="#setting-up-the-structure" id="toc-setting-up-the-structure" class="nav-link" data-scroll-target="#setting-up-the-structure"><span class="header-section-number">2.1</span> Setting up the structure</a></li>
-  <li><a href="#structure-cleaning" id="toc-structure-cleaning" class="nav-link" data-scroll-target="#structure-cleaning"><span class="header-section-number">2.2</span> Structure cleaning</a></li>
-  <li><a href="#force-field-and-energy-minimization" id="toc-force-field-and-energy-minimization" class="nav-link" data-scroll-target="#force-field-and-energy-minimization"><span class="header-section-number">2.3</span> Force field and energy minimization</a></li>
+  <li><a href="#setting-up-the-structure" id="toc-setting-up-the-structure" class="nav-link" data-scroll-target="#setting-up-the-structure">Setting up the structure</a></li>
+  <li><a href="#structure-cleaning" id="toc-structure-cleaning" class="nav-link" data-scroll-target="#structure-cleaning">Structure cleaning</a></li>
+  <li><a href="#force-field-and-energy-minimization" id="toc-force-field-and-energy-minimization" class="nav-link" data-scroll-target="#force-field-and-energy-minimization">Force field and energy minimization</a></li>
   </ul></li>
-  <li><a href="#protein-protein-interface-analysis" id="toc-protein-protein-interface-analysis" class="nav-link" data-scroll-target="#protein-protein-interface-analysis"><span class="header-section-number">3</span> Protein-Protein Interface Analysis</a>
+  <li><a href="#protein-protein-interface-analysis" id="toc-protein-protein-interface-analysis" class="nav-link" data-scroll-target="#protein-protein-interface-analysis">Protein-Protein Interface Analysis</a>
   <ul class="collapse">
-  <li><a href="#visualization-setup" id="toc-visualization-setup" class="nav-link" data-scroll-target="#visualization-setup"><span class="header-section-number">3.1</span> Visualization setup</a></li>
-  <li><a href="#hydrogen-bond-analysis" id="toc-hydrogen-bond-analysis" class="nav-link" data-scroll-target="#hydrogen-bond-analysis"><span class="header-section-number">3.2</span> Hydrogen bond analysis</a></li>
-  <li><a href="#sequence-preparation-for-further-analysis" id="toc-sequence-preparation-for-further-analysis" class="nav-link" data-scroll-target="#sequence-preparation-for-further-analysis"><span class="header-section-number">3.3</span> Sequence preparation for further analysis</a></li>
+  <li><a href="#visualization-setup" id="toc-visualization-setup" class="nav-link" data-scroll-target="#visualization-setup">Visualization setup</a></li>
+  <li><a href="#hydrogen-bond-analysis" id="toc-hydrogen-bond-analysis" class="nav-link" data-scroll-target="#hydrogen-bond-analysis">Hydrogen bond analysis</a></li>
+  <li><a href="#sequence-preparation-for-further-analysis" id="toc-sequence-preparation-for-further-analysis" class="nav-link" data-scroll-target="#sequence-preparation-for-further-analysis">Sequence preparation for further analysis</a></li>
   </ul></li>
-  <li><a href="#how-to-submit-your-work" id="toc-how-to-submit-your-work" class="nav-link" data-scroll-target="#how-to-submit-your-work"><span class="header-section-number">4</span> How to Submit Your Work</a></li>
   </ul>
 </nav>
     </div>
@@ -427,8 +426,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="introduction" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
 <p>The goal of this practical is to apply AI-based protein complex structure prediction using AF3. You will learn the capability of AF3 in correctly predicting the protein complexes from either WT sequence or upon mutations.</p>
 <p>The protein complex structure used is a classic model of protein–protein recognition “Barnase-Barstar” from Bacillus amyloliquefaciens organism (PDBid: 1BRS). Barnase is a small extracellular ribonuclease from that degrades RNA. On its own it’s toxic to the producing cell. Barstar is an intracellular protein inhibitor of Barnase. It binds Barnase extremely tightly and blocks the RNase active site, protecting the bacterium until Barnase is secreted.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -441,20 +440,15 @@ Setup Instructions
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a new folder for this practical</span></span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create folder for this practical in your students folder</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /cephyr/NOBACKUP/groups/n2bin-gu/students/<span class="op">&lt;</span>y/n<span class="op">&gt;</span>/BIO512/AF</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Open a new desktop session on Vera via OnDemand, then do the following:</p>
 <ol type="1">
-<li>Open your symlinked folder to the BIO512 group directory (i.e.&nbsp;/cephyr/NOBACKUP/groups/n2bin-gu/) using the file manager</li>
-<li>Find the install_yasara executable (in ./BIO512/jalil) and execute it (you might need to wait a moment)</li>
+<li>Open your symlinked folder and navigate to the BIO512_2026/Protein_Structure/AlphaFold group directory (i.e.&nbsp;/cephyr/NOBACKUP/groups/n2bin-gu/) using the file manager</li>
+<li>Find the “yasara” executable (in yasara/) and execute it (you might need to wait a moment)</li>
 <li>Once YASARA is open, go Options &gt; Working directory &gt; navigate and find your ‘AF’ folder &gt; OK to set your working directory</li>
 </ol>
-<p>We also recommend using jupyter lab for the notebook submission, since base64 encoding of images is a simple drag and drop operation in jupyter lab. To launch jupyter lab, please do the following (locally ofc):</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Launch the BIO512_v1 env </span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate BIO512_v1</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Launch jupyter lab</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> lab </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>We also recommend using a jupyter notebook or other type of document where you can write down notes and save pictures as you go, it will be very helpful for remembering what youre doing :)</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -479,10 +473,10 @@ Learning Objectives
 </div>
 <hr>
 </section>
-<section id="structure-preparation-and-setup" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Structure Preparation and Setup</h1>
-<section id="setting-up-the-structure" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="setting-up-the-structure"><span class="header-section-number">2.1</span> Setting up the structure</h2>
+<section id="structure-preparation-and-setup" class="level1">
+<h1>Structure Preparation and Setup</h1>
+<section id="setting-up-the-structure" class="level2">
+<h2 class="anchored" data-anchor-id="setting-up-the-structure">Setting up the structure</h2>
 <p><strong>Download the crystal structure</strong>:</p>
 <ul>
 <li>File &gt; Load &gt; PDB file from Internet &gt; 1BRS</li>
@@ -526,8 +520,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="structure-cleaning" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="structure-cleaning"><span class="header-section-number">2.2</span> Structure cleaning</h2>
+<section id="structure-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="structure-cleaning">Structure cleaning</h2>
 <p><strong>Remove redundant molecules</strong>:</p>
 <ul>
 <li>Remove water molecules (highlighted in red) by right-clicking and choosing “Delete”</li>
@@ -557,8 +551,8 @@ Tip
 <li>Edit &gt; Clean &gt; All</li>
 </ul>
 </section>
-<section id="force-field-and-energy-minimization" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="force-field-and-energy-minimization"><span class="header-section-number">2.3</span> Force field and energy minimization</h2>
+<section id="force-field-and-energy-minimization" class="level2">
+<h2 class="anchored" data-anchor-id="force-field-and-energy-minimization">Force field and energy minimization</h2>
 <p><strong>Select the force field</strong>:</p>
 <ul>
 <li>Simulation &gt; Force field &gt; AMBER 14 &gt; check the box next to ‘use PME…’ &gt; OK</li>
@@ -588,17 +582,17 @@ Tip
 <hr>
 </section>
 </section>
-<section id="protein-protein-interface-analysis" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Protein-Protein Interface Analysis</h1>
-<section id="visualization-setup" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="visualization-setup"><span class="header-section-number">3.1</span> Visualization setup</h2>
+<section id="protein-protein-interface-analysis" class="level1">
+<h1>Protein-Protein Interface Analysis</h1>
+<section id="visualization-setup" class="level2">
+<h2 class="anchored" data-anchor-id="visualization-setup">Visualization setup</h2>
 <p><strong>Optimize visualization</strong>:</p>
 <ul>
 <li>View &gt; Hide atoms &gt; Aliphatic hydrogens</li>
 </ul>
 </section>
-<section id="hydrogen-bond-analysis" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="hydrogen-bond-analysis"><span class="header-section-number">3.2</span> Hydrogen bond analysis</h2>
+<section id="hydrogen-bond-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="hydrogen-bond-analysis">Hydrogen bond analysis</h2>
 <ol start="12" type="1">
 <li><strong>Visualize protein-protein interactions</strong>:</li>
 </ol>
@@ -625,8 +619,8 @@ Q1 Examine which residues of Barstar (Mol D) form the most hydrogen bonds with B
 </div>
 </div>
 </section>
-<section id="sequence-preparation-for-further-analysis" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="sequence-preparation-for-further-analysis"><span class="header-section-number">3.3</span> Sequence preparation for further analysis</h2>
+<section id="sequence-preparation-for-further-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="sequence-preparation-for-further-analysis">Sequence preparation for further analysis</h2>
 <p><strong>Obtain sequences for downstream analysis</strong>:</p>
 <ul>
 <li>Open your internet browser and go to www.rcsb.org</li>
@@ -637,16 +631,9 @@ Q1 Examine which residues of Barstar (Mol D) form the most hydrogen bonds with B
 <li>scp the FASTA file to the AF folder on Vera for the next practical</li>
 </ul>
 <hr>
-</section>
-</section>
-<section id="how-to-submit-your-work" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> How to Submit Your Work</h1>
-<ul>
-<li>Submit answers to the questions in a jupyter notebook (question and answer in the same cell)</li>
-<li>Include screenshots of relevant structures and analyses (you can use the snipping tool or any screenshot tool, then drag and drop the image into the jupyter notebook cell)</li>
-</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
