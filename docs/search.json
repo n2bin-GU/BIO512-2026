@@ -59,99 +59,99 @@
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#running-the-analysis",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#running-the-analysis",
     "title": "Molecular Dynamics Simulation Analysis",
-    "section": "2.1 Running the analysis",
-    "text": "2.1 Running the analysis\n\n\n\n\n\n\nNote\n\n\n\nThese simulations take a long time to run, so we have pre-computed the trajectories for you. Your task is to analyze these trajectories to extract meaningful insights about the effect of the molecular glue.\n\n\nSet the working directory:\n\nOpen YASARA\nSet the working directory to your copied MD folder (if you want to be extra specific ./MD/with_glue)\n\nSet the target:\n\nOptions &gt; Macro & Movies &gt; Set target &gt; 3FAP_complex.sce\n\n\n\n\n\n\n\nTip\n\n\n\nYou might need to swap back to file extension instead of “from underscore” when setting the target.\n\n\nExecute MD analysis:\n\nOptions &gt; Macro & Movies &gt; play macro &gt; md_analyze.mcr &gt; OK\n\n\n\n\n\n\n\nAnalysis time\n\n\n\nThis analysis takes some time to complete. The macro will process the entire trajectory and calculate various structural parameters."
+    "section": "Running the analysis",
+    "text": "Running the analysis\n\n\n\n\n\n\nNote\n\n\n\nThese simulations take a long time to run, so we have pre-computed the trajectories for you. Your task is to analyze these trajectories to extract meaningful insights about the effect of the molecular glue.\n\n\nSet the working directory:\n\nOpen YASARA\nSet the working directory to your copied MD folder (if you want to be extra specific ./MD/with_glue)\n\nSet the target:\n\nOptions &gt; Macro & Movies &gt; Set target &gt; 3FAP_complex.sce\n\n\n\n\n\n\n\nTip\n\n\n\nYou might need to swap back to file extension instead of “from underscore” when setting the target.\n\n\nExecute MD analysis:\n\nOptions &gt; Macro & Movies &gt; play macro &gt; md_analyze.mcr &gt; OK\n\n\n\n\n\n\n\nAnalysis time\n\n\n\nThis analysis takes some time to complete. The macro will process the entire trajectory and calculate various structural parameters."
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#interpreting-the-results",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#interpreting-the-results",
     "title": "Molecular Dynamics Simulation Analysis",
-    "section": "2.2 Interpreting the results",
-    "text": "2.2 Interpreting the results\nAfter Analysis is done, the results will be shown in an “html” file where you can see all different analysis metric with explanations for each. For this tutorial, the most important metric is “Solute RMSD from the starting structure” focused on proteins backbone (RMSDBb) which indicates the protein’s conformational deviation compared to the initial structure by time. The raw data of the plots are available in the file named “3FAP_complex_analysis.tab”\nReview the HTML report:\n\nAfter analysis is complete, results will be shown in an HTML file\nThe report contains different analysis metrics with explanations\nFocus on “Solute RMSD from the starting structure” for protein backbone (RMSDBb)"
+    "section": "Interpreting the results",
+    "text": "Interpreting the results\nAfter Analysis is done, the results will be shown in an “html” file where you can see all different analysis metric with explanations for each. For this tutorial, the most important metric is “Solute RMSD from the starting structure” focused on proteins backbone (RMSDBb) which indicates the protein’s conformational deviation compared to the initial structure by time. The raw data of the plots are available in the file named “3FAP_complex_analysis.tab”\nReview the HTML report:\n\nAfter analysis is complete, results will be shown in an HTML file\nThe report contains different analysis metrics with explanations\nFocus on “Solute RMSD from the starting structure” for protein backbone (RMSDBb)"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#extracting-data",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#extracting-data",
     "title": "Molecular Dynamics Simulation Analysis",
-    "section": "3.1 Extracting data",
-    "text": "3.1 Extracting data\nDownload the analysis file:\n\nDownload 3FAP_complex_analysis.tab to your local computer (ex. zip it and scp or similar)\n\nOpen in spreadsheet software:\n\nOpen the file using MS Excel or similar software\nLocate the RMSDBb column and time column\n\nCalculate average RMSD:\n\nCalculate the average RMSD over the second half of the simulation (t &gt; 15ns)\nThis represents the equilibrated state of the system\nRecord this value for comparison"
+    "section": "Extracting data",
+    "text": "Extracting data\nDownload the analysis file:\n\nDownload 3FAP_complex_analysis.tab to your local computer (ex. zip it and scp or similar)\n\nOpen in spreadsheet software:\n\nOpen the file using MS Excel or similar software\nLocate the RMSDBb column and time column\n\nCalculate average RMSD:\n\nCalculate the average RMSD over the second half of the simulation (t &gt; 15ns)\nThis represents the equilibrated state of the system\nRecord this value for comparison"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#repeat-analysis-for-control-system",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#repeat-analysis-for-control-system",
     "title": "Molecular Dynamics Simulation Analysis",
-    "section": "4.1 Repeat analysis for control system",
-    "text": "4.1 Repeat analysis for control system\nSet new working directory:\n\nChange working directory to MD/without_glue\n\nRepeat steps 2-9:\n\nSet target to the complex without glue\nRun md_analyze.mcr\nDownload and process the analysis results\nPlot RMSD vs time\nCalculate average RMSD for t &gt; 15ns"
+    "section": "Repeat analysis for control system",
+    "text": "Repeat analysis for control system\nSet new working directory:\n\nChange working directory to MD/without_glue\n\nRepeat steps 2-9:\n\nSet target to the complex without glue\nRun md_analyze.mcr\nDownload and process the analysis results\nPlot RMSD vs time\nCalculate average RMSD for t &gt; 15ns"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#generating-comparison-plots",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MD_ANALYSIS.html#generating-comparison-plots",
     "title": "Molecular Dynamics Simulation Analysis",
-    "section": "5.1 Generating comparison plots",
-    "text": "5.1 Generating comparison plots\nCreate comparative visualization:\n\nPlot both RMSD curves on a single graph:\n\nLine 1: With molecular glue (rapamycin)\nLine 2: Without molecular glue\n\nUse different colors/styles to distinguish the two conditions\nInclude proper labels and legend\n\n\n\n\n\n\n\nQ4 What are the average RMSD values for the second half of each simulation (t &gt; 15ns)?\n\n\n\n\nWith molecular glue: _____\nWithout molecular glue: _____\n\n\n\n\n\n\n\n\n\nQ5 What differences do you observe in the RMSD profiles between the two simulations? (1-2 sentences)."
+    "section": "Generating comparison plots",
+    "text": "Generating comparison plots\nCreate comparative visualization:\n\nPlot both RMSD curves on a single graph:\n\nLine 1: With molecular glue (rapamycin)\nLine 2: Without molecular glue\n\nUse different colors/styles to distinguish the two conditions\nInclude proper labels and legend\n\n\n\n\n\n\n\nQ4 What are the average RMSD values for the second half of each simulation (t &gt; 15ns)?\n\n\n\n\nWith molecular glue: _____\nWithout molecular glue: _____\n\n\n\n\n\n\n\n\n\nQ5 What differences do you observe in the RMSD profiles between the two simulations? (1-2 sentences)."
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html",
     "title": "Molecular Docking Analysis",
     "section": "",
-    "text": "The goal of this practical is to understand how molecular glue stabilizes protein-protein interactions. We will work with FKBP12 – a small cytosolic immunophilin and the FRB domain of mTOR. Rapamycin acts as the bridge that “glues” them together, forming a stable FKBP12/rapamycin/FRB ternary complex. When this complex forms, mTOR signaling is reduced, cells decrease anabolic programs (e.g., protein synthesis and growth), slow or arrest the cell cycle, and often increase autophagy.\nIn this practical, we will perform molecular docking to dock the molecular glue in the interface of two proteins and then we will compare the docking result with the co-crystallized pose.\n\n\n\n\n\n\nCreate a new working directory\n\n\n\n# Create a new folder for this practical\nmkdir -p /cephyr/NOBACKUP/groups/n2bin-gu/students/&lt;y/n&gt;/BIO512/MD\nOpen a new desktop session on Vera via OnDemand, then do the following:\n\nOpen your symlinked folder to the BIO512 group directory (i.e. /cephyr/NOBACKUP/groups/n2bin-gu/) using the file manager\nFind the directory with the install_yasara executable (in ./BIO512/jalil) and make a copy of the folder to your home directory and execute it (you might need to wait a moment)\nOnce YASARA is open, go Options &gt; Working directory &gt; navigate and find your ‘MD’ folder &gt; OK to set your working directory\n\nWe also recommend using jupyter lab for the notebook submission, since base64 encoding of images is a simple drag and drop operation in jupyter lab. To launch jupyter lab, please do the following (locally ofc):\n# Launch the BIO512_v1 env \nconda activate BIO512_v1\n\n# Launch jupyter lab\njupyter lab \n\n\n\n\n\n\n\n\nLearning Objectives\n\n\n\nBy the end you should be able to:\n\nPrepare protein structures for molecular docking using YASARA\nPerform protein-ligand docking simulations\nAnalyze docking results and binding energies"
+    "text": "The goal of this practical is to understand how molecular glue stabilizes protein-protein interactions. We will work with FKBP12 – a small cytosolic immunophilin and the FRB domain of mTOR. Rapamycin acts as the bridge that “glues” them together, forming a stable FKBP12/rapamycin/FRB ternary complex. When this complex forms, mTOR signaling is reduced, cells decrease anabolic programs (e.g., protein synthesis and growth), slow or arrest the cell cycle, and often increase autophagy.\nIn this practical, we will perform molecular docking to dock the molecular glue in the interface of two proteins and then we will compare the docking result with the co-crystallized pose.\n\n\n\n\n\n\nSetup Instructions\n\n\n\n# Create folder for this practical in your students folder\nmkdir -p /cephyr/NOBACKUP/groups/n2bin-gu/students/&lt;y/n&gt;/BIO512/MD\nOpen a new desktop session on Vera via OnDemand, then do the following:\n\nOpen your symlinked folder and navigate to the BIO512_2026/Protein_Structure/AlphaFold group directory (i.e. /cephyr/NOBACKUP/groups/n2bin-gu/) using the file manager\nFind the “yasara” executable (in yasara/) and execute it (you might need to wait a moment)\nOnce YASARA is open, go Options &gt; Working directory &gt; navigate and find your ‘MD’ folder &gt; OK to set your working directory\n\n\n\n\n\n\n\nPath to yasara\n\n\n\n/cephyr/NOBACKUP/groups/n2bin_gu/old_2025/BIO512/Jalil/yasara\n\n\nWe also recommend using a jupyter notebook or other type of document where you can write down notes and save pictures as you go, it will be very helpful for remembering what youre doing :)\n\n\n\n\n\n\n\n\nLearning Objectives\n\n\n\nBy the end you should be able to:\n\nPrepare protein structures for molecular docking using YASARA\nPerform protein-ligand docking simulations\nAnalyze docking results and binding energies"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#setting-up-the-structure",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#setting-up-the-structure",
     "title": "Molecular Docking Analysis",
-    "section": "2.1 Setting up the structure",
-    "text": "2.1 Setting up the structure\nDownload the structure:\n\nFile &gt; Load &gt; PDB file from Internet &gt; 3FAP\n\nIn the right-hand panel, you can see 3FAP. Click on it to expand it. There are five molecules under 3FAP:\n\nMol A = chain A of the protein\nMol B = chain B of the protein\n\nMol A = ligand (rapamycin)\nMol A (in red) = water molecules of chain A\nMol B (in red) = water molecules of chain B"
+    "section": "Setting up the structure",
+    "text": "Setting up the structure\nDownload the structure:\n\nFile &gt; Load &gt; PDB file from Internet &gt; 3FAP\n\nIn the right-hand panel, you can see 3FAP. Click on it to expand it. There are five molecules under 3FAP:\n\nMol A = chain A of the protein\nMol B = chain B of the protein\n\nMol A = ligand (rapamycin)\nMol A (in red) = water molecules of chain A\nMol B (in red) = water molecules of chain B"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#structure-cleaning-and-preparation",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#structure-cleaning-and-preparation",
     "title": "Molecular Docking Analysis",
-    "section": "2.2 Structure cleaning and preparation",
-    "text": "2.2 Structure cleaning and preparation\nRemove water molecules:\n\nFrom the right-hand panel, right-click on both water entries and click ‘Delete’\n\nAdd missing hydrogen atoms:\n\nEdit &gt; Clean &gt; All\n\nMinimize the energy of the system:\n\nOptions &gt; Choose Experiment &gt; Energy minimization\n\n\n\n\n\n\n\nTroubleshooting\n\n\n\nOn Linux, you may need to pause the minimization if it hangs: Options &gt; Control experiment &gt; Pause/Continue\n\n\nDelete SimCell:\n\nFrom the right-hand panel, right-click on SimCell and Delete\n\nSave the prepared complex:\n\nFile &gt; Save as &gt; PDB file &gt; select 3FAP from both Sequence and Name panels &gt; give a name (3FAP_complex.pdb)"
+    "section": "Structure cleaning and preparation",
+    "text": "Structure cleaning and preparation\nRemove water molecules:\n\nFrom the right-hand panel, right-click on both water entries and click ‘Delete’\n\nAdd missing hydrogen atoms:\n\nEdit &gt; Clean &gt; All\n\nMinimize the energy of the system:\n\nOptions &gt; Choose Experiment &gt; Energy minimization\n\n\n\n\n\n\n\nTroubleshooting\n\n\n\nOn Linux, you may need to pause the minimization if it hangs: Options &gt; Control experiment &gt; Pause/Continue\n\n\nDelete SimCell:\n\nFrom the right-hand panel, right-click on SimCell and Delete\n\nSave the prepared complex:\n\nFile &gt; Save as &gt; PDB file &gt; select 3FAP from both Sequence and Name panels &gt; give a name (3FAP_complex.pdb)"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#splitting-the-complex-and-saving-the-individual-components",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#splitting-the-complex-and-saving-the-individual-components",
     "title": "Molecular Docking Analysis",
-    "section": "3.1 Splitting the complex and saving the individual components",
-    "text": "3.1 Splitting the complex and saving the individual components\nSplit receptor and ligand:\n\nFrom the right-side panel, right click on 3FAP &gt; split &gt; Split at selected molecules &gt; select the ligand (second A in the sequence panel)\nNow you can see two objects in the right-hand panel: receptor and ligand\n\n\n\n\n\n\n\nVisualization tip\n\n\n\nYou can change the color of the receptor and ligand by right-clicking on them in the right-hand panel. It should make it much easier to see the ligand.\n\n\nRename the objects:\n\nRight click on the receptor object &gt; Name &gt; enter “Receptor”\nRight click on the ligand object &gt; Name &gt; enter “Ligand”\n\nSave the receptor:\n- File &gt; Save as &gt; PDB file &gt; select Receptor &gt; OK &gt; give a name (3FAP_receptor.pdb)\nSave the ligand:\n- File &gt; Save as &gt; Other file format &gt; select Ligand from the Object panel &gt; find sdf-MDL Mol from the Format panel &gt; enter a name (3FAP_ligand) &gt; OK\nAt this point, you should have three files in your working directory:\n\n3FAP_complex.pdb\n3FAP_receptor.pdb\n3FAP_ligand.sdf"
+    "section": "Splitting the complex and saving the individual components",
+    "text": "Splitting the complex and saving the individual components\nSplit receptor and ligand:\n\nFrom the right-side panel, right click on 3FAP &gt; split &gt; Split at selected molecules &gt; select the ligand (second A in the sequence panel)\nNow you can see two objects in the right-hand panel: receptor and ligand\n\n\n\n\n\n\n\nVisualization tip\n\n\n\nYou can change the color of the receptor and ligand by right-clicking on them in the right-hand panel. It should make it much easier to see the ligand.\n\n\nRename the objects:\n\nRight click on the receptor object &gt; Name &gt; enter “Receptor”\nRight click on the ligand object &gt; Name &gt; enter “Ligand”\n\nSave the receptor:\n- File &gt; Save as &gt; PDB file &gt; select Receptor &gt; OK &gt; give a name (3FAP_receptor.pdb)\nSave the ligand:\n- File &gt; Save as &gt; Other file format &gt; select Ligand from the Object panel &gt; find sdf-MDL Mol from the Format panel &gt; enter a name (3FAP_ligand) &gt; OK\nAt this point, you should have three files in your working directory:\n\n3FAP_complex.pdb\n3FAP_receptor.pdb\n3FAP_ligand.sdf"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#defining-the-simulation-cell",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#defining-the-simulation-cell",
     "title": "Molecular Docking Analysis",
-    "section": "4.1 Defining the simulation cell",
-    "text": "4.1 Defining the simulation cell\nGenerate the simulation cell:\n- From the right-hand panel, right-click on Ligand object &gt; Select &gt; newly\n- Then Simulation &gt; Define simulation cell &gt; around selected atoms\nRemove the ligand:\n- Right-click on the Ligand object &gt; Delete\nSave the receptor + simulation cell:\n- File &gt; Save as &gt; YASARA Scene &gt; give a name (3FAP_receptor.sce)"
+    "section": "Defining the simulation cell",
+    "text": "Defining the simulation cell\nGenerate the simulation cell:\n- From the right-hand panel, right-click on Ligand object &gt; Select &gt; newly\n- Then Simulation &gt; Define simulation cell &gt; around selected atoms\nRemove the ligand:\n- Right-click on the Ligand object &gt; Delete\nSave the receptor + simulation cell:\n- File &gt; Save as &gt; YASARA Scene &gt; give a name (3FAP_receptor.sce)"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#running-the-docking-simulation",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#running-the-docking-simulation",
     "title": "Molecular Docking Analysis",
-    "section": "4.2 Running the docking simulation",
-    "text": "4.2 Running the docking simulation\nSet up docking:\n- Options &gt; Macro & Movie &gt; set target &gt; select 3FAP_receptor.sce &gt; select 'from underscore' &gt; OK\nRun docking:\n- Options &gt; Macro & Movie &gt; Play macro &gt; find and click on dock_run.mcr &gt; OK\n\n\n\n\n\n\nFinding the dock_run.mcr macro\n\n\n\nThe dock_run.mcr macro is located in the BIO512/jalil folder that you copied, it should be found immediately when you open the macro selection window."
+    "section": "Running the docking simulation",
+    "text": "Running the docking simulation\nSet up docking:\n- Options &gt; Macro & Movie &gt; set target &gt; select 3FAP_receptor.sce &gt; select 'from underscore' &gt; OK\nRun docking:\n- Options &gt; Macro & Movie &gt; Play macro &gt; find and click on dock_run.mcr &gt; OK\n\n\n\n\n\n\nFinding the dock_run.mcr macro\n\n\n\nThe dock_run.mcr macro is located in the BIO512/jalil folder that you copied, it should be found immediately when you open the macro selection window."
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#binding-energy-analysis",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#binding-energy-analysis",
     "title": "Molecular Docking Analysis",
-    "section": "5.1 Binding energy analysis",
-    "text": "5.1 Binding energy analysis\nAnalyze the results:\n- Check for the log file (3FAP.log) in the working directory\n- Look at the binding energy values in the first table (Bind.energy)\n- The first entry always has the best binding energy value\n\n\n\n\n\n\nQ1 What is the binding energy of the best docking pose?"
+    "section": "Binding energy analysis",
+    "text": "Binding energy analysis\nAnalyze the results:\n- Check for the log file (3FAP.log) in the working directory\n- Look at the binding energy values in the first table (Bind.energy)\n- The first entry always has the best binding energy value\n\n\n\n\n\n\nQ1 What is the binding energy of the best docking pose?"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#visual-inspection-of-docking-poses",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#visual-inspection-of-docking-poses",
     "title": "Molecular Docking Analysis",
-    "section": "5.2 Visual inspection of docking poses",
-    "text": "5.2 Visual inspection of docking poses\nOpen predicted and crystal structures:\n- Open the best predicted binding pose (3FAP_001.yob) by YASARA (drag and drop)\n- Open the crystal structure of the ligand (3FAP_ligand.sdf) (drag and drop)\nOptimize visualization:\n- View &gt; Hide atoms &gt; Aliphatic hydrogens\n- View &gt; Style atoms &gt; Stick &gt; ALL\n- View &gt; Hide atoms &gt; Molecule &gt; A (first entry in the Sequence panel)\n- View &gt; Hide atoms &gt; Molecule &gt; A (second entry in the Sequence panel)\n\n\n\n\n\n\nQ2 Visually inspect how well the crystal pose and the predicted docking pose overlapped. Do you see a big difference? (1 sentence)"
+    "section": "Visual inspection of docking poses",
+    "text": "Visual inspection of docking poses\nOpen predicted and crystal structures:\n- Open the best predicted binding pose (3FAP_001.yob) by YASARA (drag and drop)\n- Open the crystal structure of the ligand (3FAP_ligand.sdf) (drag and drop)\nOptimize visualization:\n- View &gt; Hide atoms &gt; Aliphatic hydrogens\n- View &gt; Style atoms &gt; Stick &gt; ALL\n- View &gt; Hide atoms &gt; Molecule &gt; A (first entry in the Sequence panel)\n- View &gt; Hide atoms &gt; Molecule &gt; A (second entry in the Sequence panel)\n\n\n\n\n\n\nQ2 Visually inspect how well the crystal pose and the predicted docking pose overlapped. Do you see a big difference? (1 sentence)"
   },
   {
     "objectID": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#quantitative-assessment",
     "href": "practicals/PRACTICALS-Structure_Prediction/PRACTICAL_MOLECULAR_DOCKING.html#quantitative-assessment",
     "title": "Molecular Docking Analysis",
-    "section": "5.3 Quantitative assessment",
-    "text": "5.3 Quantitative assessment\nCalculate RMSD from crystal pose:\n- Color the molecules to detect the crystal ligand and docked ligand more easily\n- Analyze &gt; RMSD of &gt; Molecules &gt; docked ligand &gt; OK &gt; crystal ligand &gt; OK &gt; select Molecule &gt; OK\n- The RMSD value will be displayed in the panel below the screen\n\n\n\n\n\n\nQ3 What is the RMSD between your predicted pose and the crystal structure? Is this considered a successful prediction?\n\n\n\n\n\n\n\n\n\n\n\n\nSuccess Criteria\n\n\n\nUsually, RMSD &lt; 2.0 Å is considered as a successful docking simulation."
+    "section": "Quantitative assessment",
+    "text": "Quantitative assessment\nCalculate RMSD from crystal pose:\n- Color the molecules to detect the crystal ligand and docked ligand more easily\n- Analyze &gt; RMSD of &gt; Molecules &gt; docked ligand &gt; OK &gt; crystal ligand &gt; OK &gt; select Molecule &gt; OK\n- The RMSD value will be displayed in the panel below the screen\n\n\n\n\n\n\nQ3 What is the RMSD between your predicted pose and the crystal structure? Is this considered a successful prediction?\n\n\n\n\n\n\n\n\n\n\n\n\nSuccess Criteria\n\n\n\nUsually, RMSD &lt; 2.0 Å is considered as a successful docking simulation."
   },
   {
     "objectID": "practicals/PRACTICALS-DESeq/PRACTICAL_DESEQ_ADVANCED.html",
@@ -172,14 +172,14 @@
     "href": "index.html",
     "title": "BIO512 Transcriptomics and Protein Structure Analysis - Practical Repository",
     "section": "",
-    "text": "This repository contains practical exercises for the BIO512 course at University of Gothenburg. Use the navbar to navigate to the different sections.\n\n\n\nDESeq2 workflow:\n\nPractical: DESeq2 Analysis\nPractical: Data Grouping and Visualisation\n\nNetwork analysis:\n\nPractical: Network visualisation and Centrality analysis\n\n\n\n\n\n\nPeptide classification in Scikit-Learn:\n\nPractical: Peptide Classification with ML\n\n\n\n\n\n\nStructure analysis (YASARA):\n\n[Practical: Protein Complex Structure Analysis\n\nStructure prediction:\n\nPractical: AlphaFold3 Prediction\n\nDocking and MD:\n\n[LOCKED] Practical: Molecular Docking\n[LOCKED] Practical: MD Analysis\n\n\n\n\n\n\nComputer setup:\n\nPre-course Setup\n\nHPC Cluster access:\n\nSetting up the HPC\n\n\n\nFor questions or issues, please contact the course instructors."
+    "text": "This repository contains practical exercises for the BIO512 course at University of Gothenburg. Use the navbar to navigate to the different sections.\n\n\n\nDESeq2 workflow:\n\nPractical: DESeq2 Analysis\nPractical: Data Grouping and Visualisation\n\nNetwork analysis:\n\nPractical: Network visualisation and Centrality analysis\n\n\n\n\n\n\nPeptide classification in Scikit-Learn:\n\nPractical: Peptide Classification with ML\n\n\n\n\n\n\nStructure analysis (YASARA):\n\nPractical: Protein Complex Structure Analysis\n\nStructure prediction:\n\nPractical: AlphaFold3 Prediction\n\nDocking and MD:\n\nPractical: Molecular Docking\nPractical: MD Analysis\n\n\n\n\n\n\nComputer setup:\n\nPre-course Setup\n\nHPC Cluster access:\n\nSetting up the HPC\n\n\n\nFor questions or issues, please contact the course instructors."
   },
   {
     "objectID": "index.html#course-overview",
     "href": "index.html#course-overview",
     "title": "BIO512 Transcriptomics and Protein Structure Analysis - Practical Repository",
     "section": "",
-    "text": "This repository contains practical exercises for the BIO512 course at University of Gothenburg. Use the navbar to navigate to the different sections.\n\n\n\nDESeq2 workflow:\n\nPractical: DESeq2 Analysis\nPractical: Data Grouping and Visualisation\n\nNetwork analysis:\n\nPractical: Network visualisation and Centrality analysis\n\n\n\n\n\n\nPeptide classification in Scikit-Learn:\n\nPractical: Peptide Classification with ML\n\n\n\n\n\n\nStructure analysis (YASARA):\n\n[Practical: Protein Complex Structure Analysis\n\nStructure prediction:\n\nPractical: AlphaFold3 Prediction\n\nDocking and MD:\n\n[LOCKED] Practical: Molecular Docking\n[LOCKED] Practical: MD Analysis\n\n\n\n\n\n\nComputer setup:\n\nPre-course Setup\n\nHPC Cluster access:\n\nSetting up the HPC\n\n\n\nFor questions or issues, please contact the course instructors."
+    "text": "This repository contains practical exercises for the BIO512 course at University of Gothenburg. Use the navbar to navigate to the different sections.\n\n\n\nDESeq2 workflow:\n\nPractical: DESeq2 Analysis\nPractical: Data Grouping and Visualisation\n\nNetwork analysis:\n\nPractical: Network visualisation and Centrality analysis\n\n\n\n\n\n\nPeptide classification in Scikit-Learn:\n\nPractical: Peptide Classification with ML\n\n\n\n\n\n\nStructure analysis (YASARA):\n\nPractical: Protein Complex Structure Analysis\n\nStructure prediction:\n\nPractical: AlphaFold3 Prediction\n\nDocking and MD:\n\nPractical: Molecular Docking\nPractical: MD Analysis\n\n\n\n\n\n\nComputer setup:\n\nPre-course Setup\n\nHPC Cluster access:\n\nSetting up the HPC\n\n\n\nFor questions or issues, please contact the course instructors."
   },
   {
     "objectID": "setup/Set_up_the_HPC.html",
